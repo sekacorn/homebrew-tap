@@ -26,6 +26,10 @@ jobs:
       - name: Tap this repository
         run: brew tap sekacorn/tap "https://github.com/${GITHUB_REPOSITORY}"
 
+      # Homebrew 6 loads a third-party tap only after it is trusted.
+      - name: Trust the formula
+        run: brew trust --formula sekacorn/tap/cornwall
+
       - name: Check the style
         run: brew style sekacorn/tap
 

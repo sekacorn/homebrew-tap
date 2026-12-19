@@ -9,9 +9,16 @@ class Cornwall < Formula
     strategy :github_latest
   end
 
+  # One universal file for Apple silicon and Intel.
   on_macos do
-    url "https://github.com/sekacorn/Cornwall/releases/download/v0.2.0/Cornwall-macos-universal.zip"
-    sha256 "3373cb4ec02630134091d63c92faf29332e81ebb37302423a76b2a889636f0ba"
+    on_arm do
+      url "https://github.com/sekacorn/Cornwall/releases/download/v0.2.0/Cornwall-macos-universal.zip"
+      sha256 "3373cb4ec02630134091d63c92faf29332e81ebb37302423a76b2a889636f0ba"
+    end
+    on_intel do
+      url "https://github.com/sekacorn/Cornwall/releases/download/v0.2.0/Cornwall-macos-universal.zip"
+      sha256 "3373cb4ec02630134091d63c92faf29332e81ebb37302423a76b2a889636f0ba"
+    end
   end
 
   on_linux do
