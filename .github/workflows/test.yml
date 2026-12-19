@@ -1,0 +1,41 @@
+name: Test formula
+
+# Installs and tests the formula on macOS and Linux after each change.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Put Homebrew on the PATH (Linux)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+
+      - name: Tap this repository
+        run: brew tap sekacorn/tap "https://github.com/${GITHUB_REPOSITORY}"
+
+      - name: Check the style
+        run: brew style sekacorn/tap
+
+      - name: Install
+        run: brew install sekacorn/tap/cornwall
+
+      - name: Test
+        run: brew test sekacorn/tap/cornwall
+
+      - name: Show the file
+        run: |
+          ls -l "$(brew --prefix)/bin/Cornwall"
+          file "$(readlink -f "$(brew --prefix)/bin/Cornwall")"
