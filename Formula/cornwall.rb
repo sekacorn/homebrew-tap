@@ -1,7 +1,9 @@
+# Made by the Cornwall release workflow from packaging/homebrew/cornwall.rb.in.
+# Change that file, not this one.
 class Cornwall < Formula
   desc "Portable network monitor: speeds, traffic per app, connections and LAN devices"
   homepage "https://github.com/sekacorn/Cornwall"
-  version "0.2.0"
+  version "0.3.0"
   license "Apache-2.0"
 
   livecheck do
@@ -12,19 +14,19 @@ class Cornwall < Formula
   # One universal file for Apple silicon and Intel.
   on_macos do
     on_arm do
-      url "https://github.com/sekacorn/Cornwall/releases/download/v0.2.0/Cornwall-macos-universal.zip"
-      sha256 "3373cb4ec02630134091d63c92faf29332e81ebb37302423a76b2a889636f0ba"
+      url "https://github.com/sekacorn/Cornwall/releases/download/v0.3.0/Cornwall-macos-universal.zip"
+      sha256 "e95f32a0194e5cf7d51c66ce849d48fc4584b6a9391e9dc931e1828a189abb71"
     end
     on_intel do
-      url "https://github.com/sekacorn/Cornwall/releases/download/v0.2.0/Cornwall-macos-universal.zip"
-      sha256 "3373cb4ec02630134091d63c92faf29332e81ebb37302423a76b2a889636f0ba"
+      url "https://github.com/sekacorn/Cornwall/releases/download/v0.3.0/Cornwall-macos-universal.zip"
+      sha256 "e95f32a0194e5cf7d51c66ce849d48fc4584b6a9391e9dc931e1828a189abb71"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/sekacorn/Cornwall/releases/download/v0.2.0/Cornwall-linux-x64"
-      sha256 "63469024aa0c6b73198d85df399b1fb50b587c18fcf6cedd260080a3377395b2"
+      url "https://github.com/sekacorn/Cornwall/releases/download/v0.3.0/Cornwall-linux-x64"
+      sha256 "72ad4748f6729c95e5712ae495db11270fbc7859dc534554f8328f84715b1649"
     end
   end
 
